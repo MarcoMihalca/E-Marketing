@@ -5,17 +5,18 @@ export function RetailPartners() {
   return (
     <section
       id="parteneri"
-      className="bg-[#F4F5F8] py-20 text-[#11141C] sm:py-28"
+      className="scroll-mt-20 bg-[#F4F5F8] py-20 text-[#11141C] sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
-          <h2 className="font-display text-3xl font-bold leading-tight text-[#11141C] sm:text-4xl">
+          <h2 className="font-display break-words text-[clamp(1.5rem,5.5vw,2.25rem)] font-bold leading-tight text-[#11141C]">
             Disponibil prin partenerii noștri de retail
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-[#4A5266]">
-            Nu vindem direct pe acest site editorial. Poți verifica
-            disponibilitatea consolelor PS Vita, a jocurilor fizice și a
-            accesoriilor compatibile direct la magazinele partenere din România.
+            Nu vindem direct pe acest site editorial. Fiind o consolă de
+            colecție cu stocuri variabile, poți verifica ofertele de
+            marketplace, jocurile fizice și accesoriile PlayStation compatibile
+            direct la partenerii noștri din România.
           </p>
         </div>
 
@@ -50,6 +51,7 @@ export function RetailPartners() {
                 >
                   {partner.ctaLabel}
                   <ArrowUpRightIcon className="h-4 w-4" />
+                  <span className="sr-only"> (se deschide în filă nouă)</span>
                 </a>
               </div>
             </li>

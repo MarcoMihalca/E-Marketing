@@ -18,7 +18,7 @@ export function Hero() {
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 sm:px-8 md:grid-cols-12 md:pb-28 md:pt-20">
         <div className="md:col-span-6 lg:col-span-5">
-          <h1 className="font-display text-4xl font-bold leading-[1.06] text-white sm:text-5xl lg:text-[3.35rem]">
+          <h1 className="font-display break-words text-[clamp(1.75rem,7.2vw,3.35rem)] font-bold leading-[1.08] text-white">
             PlayStation Vita. Inginerie portabilă înaintea timpului ei.
           </h1>
 
@@ -45,22 +45,22 @@ export function Hero() {
             </a>
           </div>
 
-          <dl className="mt-12 grid grid-cols-3 gap-6 border-t border-[#232A38] pt-6">
+          <dl className="mt-12 grid grid-cols-3 gap-3 border-t border-[#232A38] pt-6 sm:gap-6">
             <div>
               <dt className="text-xs font-medium text-[#95A0B8]">Display</dt>
-              <dd className="spec-mono mt-1 text-base font-semibold text-white">
+              <dd className="spec-mono mt-1 text-sm font-semibold text-white sm:text-base">
                 5.0&quot; OLED
               </dd>
             </div>
             <div>
               <dt className="text-xs font-medium text-[#95A0B8]">Controale</dt>
-              <dd className="spec-mono mt-1 text-base font-semibold text-white">
+              <dd className="mt-1 text-sm font-semibold text-white sm:text-base">
                 Dual Analog
               </dd>
             </div>
             <div>
               <dt className="text-xs font-medium text-[#95A0B8]">Masă Slim</dt>
-              <dd className="spec-mono mt-1 text-base font-semibold text-white">
+              <dd className="spec-mono mt-1 text-sm font-semibold text-white sm:text-base">
                 219 g
               </dd>
             </div>
@@ -69,11 +69,17 @@ export function Hero() {
 
         <div className="md:col-span-6 lg:col-span-7">
           <figure className="relative mx-auto max-w-2xl">
-            <img
-              src={assetUrl('images/ps-vita-1101-oled.png')}
-              alt="PlayStation Vita PCH-1101 OLED — fotografie de studio, vedere frontală"
-              className="animate-vita-reveal mx-auto w-full max-w-[600px] object-contain drop-shadow-[0_28px_48px_rgba(0,0,0,0.75)]"
-            />
+            <div className="aspect-[1400/854] w-full">
+              <img
+                src={assetUrl('images/ps-vita-1101-oled.png')}
+                alt="PlayStation Vita PCH-1101 OLED — fotografie de studio, vedere frontală"
+                width={1400}
+                height={854}
+                fetchPriority="high"
+                decoding="async"
+                className="animate-vita-reveal mx-auto h-full w-full max-w-[600px] object-contain drop-shadow-[0_28px_48px_rgba(0,0,0,0.75)]"
+              />
+            </div>
             <figcaption className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[#232A38] pt-4 text-xs text-[#95A0B8]">
               <span>Model prezentat: PlayStation Vita PCH-1101 (OLED)</span>
               <span className="spec-mono text-[#C2CADB]">

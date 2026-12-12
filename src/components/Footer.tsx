@@ -10,6 +10,8 @@ export function Footer() {
             <img
               src={assetUrl('images/ps-vita-logo.svg')}
               alt="PlayStation Vita"
+              width={160}
+              height={46}
               className="h-5 w-auto brightness-0 invert"
             />
             <p className="mt-3 max-w-[52ch] text-sm leading-relaxed text-[#95A0B8]">
@@ -26,7 +28,7 @@ export function Footer() {
                 href={channel.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Urmărește-ne pe ${channel.name}`}
+                aria-label={`Urmărește-ne pe ${channel.name} (se deschide în filă nouă)`}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#232A38] text-[#E4E8F1] transition-colors hover:border-[#0050FF] hover:bg-[#0050FF] hover:text-white"
               >
                 <SocialIcon id={channel.id} className="h-4 w-4" />
@@ -50,6 +52,7 @@ export function Footer() {
                     className="underline hover:text-white"
                   >
                     {credit.title}
+                    <span className="sr-only"> (se deschide în filă nouă)</span>
                   </a>{' '}
                   — {credit.author} ({credit.license})
                 </li>

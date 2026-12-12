@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { assetUrl } from '../data/campaign';
 import { CloseIcon, MenuIcon } from './Icons';
 
@@ -11,12 +11,14 @@ const NAV_LINKS = [
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!menuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMenuOpen(false);
+        toggleRef.current?.focus();
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -40,7 +42,9 @@ export function Header() {
         >
           <img
             src={assetUrl('images/ps-vita-logo.svg')}
-            alt="PlayStation Vita"
+            alt=""
+            width={180}
+            height={52}
             className="h-5 w-auto brightness-0 invert sm:h-6"
           />
         </a>
@@ -64,6 +68,7 @@ export function Header() {
         </nav>
 
         <button
+          ref={toggleRef}
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-expanded={menuOpen}
