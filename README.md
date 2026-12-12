@@ -1,6 +1,24 @@
 # PlayStation Vita — E-Marketing Editorial Showcase
 
+**Site Live:** https://marcomihalca.github.io/E-Marketing/
+
 Site modern de prezentare editorială și comunitară pentru **PlayStation Vita (PCH-1000 OLED & PCH-2000 Slim)**, realizat ca proiect universitar de **E-Marketing**.
+
+## Capturi de ecran
+
+### Hero Editorial (Desktop)
+![PlayStation Vita Hero Desktop](docs/screenshots/desktop-hero.png)
+
+### Hardware Explorer & Comparație OLED vs. Slim
+![Hardware Explorer și Specificații PS Vita](docs/screenshots/desktop-hardware.png)
+
+### Parteneri de Retail (Altex, eMAG, Flanco, Media Galaxy), Comunitate Social Media & Footer
+![Parteneri Retail și Comunitate Social Media](docs/screenshots/desktop-partners-community.png)
+
+### Vizualizare Mobilă
+<p align="center">
+  <img src="docs/screenshots/mobile-view.png" alt="PlayStation Vita Mobile View" width="380" />
+</p>
 
 ## Ce include proiectul
 
