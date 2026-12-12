@@ -19,7 +19,7 @@ describe('PS Vita Editorial Showcase', () => {
     ).toBeInTheDocument();
 
     const heroImg = screen.getByRole('img', {
-      name: /PlayStation Vita PCH-1101 OLED/i,
+      name: /fotografie de studio, vedere frontală/i,
     });
     expect(heroImg).toHaveAttribute(
       'src',
@@ -31,14 +31,22 @@ describe('PS Vita Editorial Showcase', () => {
     ).toHaveAttribute('href', '#parteneri');
   });
 
-  it('switches between all 4 Public Domain hardware views interactively', async () => {
+  it('switches between Public Domain hardware views via click and keyboard arrows', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const rearButton = screen.getByRole('tab', { name: /Rear Touch Pad/i });
-    await user.click(rearButton);
+    const firstTab = screen.getByRole('tab', { name: /PCH-1101 OLED/i });
+    firstTab.focus();
+    await user.keyboard('{ArrowRight}');
 
-    expect(rearButton).toHaveAttribute('aria-selected', 'true');
+    const secondTab = screen.getByRole('tab', { name: /PCH-2001 Slim/i });
+    expect(secondTab).toHaveAttribute('aria-selected', 'true');
+    expect(secondTab).toHaveFocus();
+
+    const rearTab = screen.getByRole('tab', { name: /Rear Touch Pad/i });
+    await user.click(rearTab);
+
+    expect(rearTab).toHaveAttribute('aria-selected', 'true');
     expect(
       screen.getByRole('img', { name: /panoul tactil dorsal/i })
     ).toHaveAttribute(
@@ -47,17 +55,35 @@ describe('PS Vita Editorial Showcase', () => {
     );
   });
 
-  it('filters the iconic game library by genre', async () => {
+  it('filters the iconic game library by genre and announces count', async () => {
     const user = userEvent.setup();
     render(<App />);
 
     expect(screen.getByText('Persona 4 Golden')).toBeInTheDocument();
     expect(screen.getByText('Gravity Rush')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'RPG' }));
+    await user.click(screen.getByRole('button', { name: /RPG/i }));
 
     expect(screen.getByText('Persona 4 Golden')).toBeInTheDocument();
     expect(screen.queryByText('Gravity Rush')).not.toBeInTheDocument();
+    expect(
+      screen.getByText(/Se afișează 2 jocuri pentru categoria RPG/i)
+    ).toBeInTheDocument();
+  });
+
+  it('restores focus to mobile menu button when closed with Escape', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const menuButton = screen.getByRole('button', { name: /Deschide meniul/i });
+    await user.click(menuButton);
+    expect(screen.getByRole('navigation', { name: /Navigare mobilă/i })).toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
+    expect(
+      screen.queryByRole('navigation', { name: /Navigare mobilă/i })
+    ).not.toBeInTheDocument();
+    expect(menuButton).toHaveFocus();
   });
 
   it('lists all 4 Romanian retail partners with safe external links', () => {
@@ -79,7 +105,7 @@ describe('PS Vita Editorial Showcase', () => {
       const links = screen.getAllByRole('link', {
         name: new RegExp(network, 'i'),
       });
-      expect(links.length).toBeGreaterThanOrEqual(1);
+      expect(links.length).toBeGreaterThanOrEqual(2);
       expect(links[0]).toHaveAttribute('target', '_blank');
       expect(links[0]).toHaveAttribute('rel', 'noopener noreferrer');
     }

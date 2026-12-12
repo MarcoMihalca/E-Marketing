@@ -35,6 +35,10 @@
     outline-offset: 3px;
   }
 
+  #comunitate :focus-visible {
+    outline-color: #FFFFFF;
+  }
+
   a {
     text-underline-offset: 4px;
   }

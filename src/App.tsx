@@ -10,7 +10,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#0A0C10]">
       <Header />
-      <main id="continut-principal">
+      <main id="continut-principal" tabIndex={-1}>
         <Hero />
         <HardwareShowcase />
         <GameLibrary />

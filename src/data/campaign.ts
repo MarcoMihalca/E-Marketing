@@ -250,10 +250,10 @@ export const SOCIAL_CHANNELS: SocialChannel[] = [
   {
     id: 'instagram',
     name: 'Instagram',
-    handle: '@psvita.romania',
+    handle: '@psvita.romania · #psvita',
     description:
       'Fotografii macro cu ediții OLED & Slim, recomandări vizuale de jocuri și colecții din comunitate.',
-    url: 'https://www.instagram.com/',
+    url: 'https://www.instagram.com/explore/tags/psvita/',
   },
   {
     id: 'facebook',
@@ -261,15 +261,15 @@ export const SOCIAL_CHANNELS: SocialChannel[] = [
     handle: 'Comunitatea PS Vita România',
     description:
       'Discuții despre jocuri clasice, ghiduri de întreținere a consolei și anunțuri despre oferte la parteneri.',
-    url: 'https://www.facebook.com/',
+    url: 'https://www.facebook.com/search/top?q=playstation%20vita',
   },
   {
     id: 'tiktok',
     name: 'TikTok',
-    handle: '@psvita.romania',
+    handle: '@psvita.romania · #psvita',
     description:
       'Clipuri scurte cu comparații OLED vs LCD, gameplay portabil și secrete ascunse ale hardware-ului Vita.',
-    url: 'https://www.tiktok.com/',
+    url: 'https://www.tiktok.com/tag/psvita',
   },
 ];
 
