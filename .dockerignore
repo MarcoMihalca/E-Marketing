@@ -1,0 +1,8 @@
+node_modules
+dist
+.git
+.github
+.impeccable/mocks
+.impeccable/review
+docs
+*.log
