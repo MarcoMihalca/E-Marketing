@@ -5,6 +5,7 @@ import { HardwareShowcase } from './components/HardwareShowcase';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { RetailPartners } from './components/RetailPartners';
+import { VitaAssistant } from './components/VitaAssistant';
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
         <CommunityBand />
       </main>
       <Footer />
+      <VitaAssistant />
     </div>
   );
 }
