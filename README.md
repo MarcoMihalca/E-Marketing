@@ -28,15 +28,23 @@ Site modern de prezentare editorială și comunitară pentru **PlayStation Vita 
 - **Librărie de jocuri iconice:** Filtrare pe genuri (`Toate`, `RPG`, `Acțiune`, `Indie`) cu anunțuri `aria-live`.
 - **Parteneri de retail din România:** Link-uri directe către **Altex**, **eMAG**, **Flanco** și **Media Galaxy**.
 - **Comunitate & Social Media:** Integrare **Instagram**, **Facebook** și **TikTok**.
-- **Containerizare completă cu Docker:** Multi-stage `Dockerfile` (Node 22 → Nginx 1.27 Alpine) și `docker-compose.yml` pentru rulare locală fără a necesita Node.js pe sistemul gazdă.
+- **Asistent Editorial AI (Google Gemini):** Widget de chat integrat cu proxy backend securizat (`POST /api/chat`) și instrucțiuni de comportament dedicate PS Vita (`server/systemPrompt.mjs`). Cheia `GEMINI_API_KEY` rămâne strict pe server (`.env` local gitignored / Environment Variables pe Render).
+- **Containerizare completă cu Docker:** Multi-stage `Dockerfile` (Node 22 build → Node 22 runtime cu `dist/` + `/api/chat`) și `docker-compose.yml` gata pentru rulare locală sau **Render Web Service**.
 - **Deploy automat pe GitHub Pages:** Workflow CI/CD în `.github/workflows/deploy.yml` care rulează testele și publică automat pe push în `main`.
 
 ## Rulare cu Docker
 
-### Producție (Nginx pe `http://localhost:8080`)
+### Producție (Server + AI pe `http://localhost:8080`)
+1. Copiază `.env.example` în `.env` și completează `GEMINI_API_KEY`.
+2. Pornește containerul:
 ```bash
 docker compose up --build -d
 ```
+
+### Deploy pe Render (cu Gemini AI activ)
+1. În Render Dashboard alege **New + → Web Service** și conectează `MarcoMihalca/E-Marketing` (branch `main`).
+2. Selectează runtime **Docker** (folosește automat `Dockerfile`).
+3. La **Environment Variables**, adaugă `GEMINI_API_KEY` cu cheia ta Google Gemini.
 
 ### Dezvoltare (Vite HMR pe `http://localhost:5173`)
 ```bash

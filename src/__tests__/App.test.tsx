@@ -117,4 +117,24 @@ describe('PS Vita Editorial Showcase', () => {
     expect(screen.getByText(/Evan-Amos/i)).toBeInTheDocument();
     expect(screen.getAllByText(/Domeniu Public/i).length).toBeGreaterThanOrEqual(1);
   });
+
+  it('opens the PS Vita AI assistant drawer and closes it with Escape restoring focus', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const launcher = screen.getByRole('button', {
+      name: /Deschide asistentul AI PS Vita/i,
+    });
+    await user.click(launcher);
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: /Asistent PS Vita/i })
+    ).toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
+    expect(
+      screen.queryByRole('heading', { level: 2, name: /Asistent PS Vita/i })
+    ).not.toBeInTheDocument();
+    expect(launcher).toHaveFocus();
+  });
 });
