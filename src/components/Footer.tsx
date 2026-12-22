@@ -68,6 +68,11 @@ export function Footer() {
               Containerizat cu Docker · Construit cu React, TypeScript &amp;
               Tailwind CSS.
             </p>
+            <p className="mt-1.5 max-w-[48ch] md:ml-auto">
+              Transparență AI: designul, codul și stilizarea acestui site au
+              fost realizate și rafinate cu ajutorul inteligenței artificiale
+              (AI) · Asistent integrat Google Gemini.
+            </p>
           </div>
         </div>
       </div>
