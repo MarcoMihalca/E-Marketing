@@ -111,11 +111,14 @@ describe('PS Vita Editorial Showcase', () => {
     }
   });
 
-  it('credits Public Domain Evan-Amos photography in the footer', () => {
+  it('credits Public Domain Evan-Amos photography and discloses AI creation in the footer', () => {
     render(<App />);
 
     expect(screen.getByText(/Evan-Amos/i)).toBeInTheDocument();
     expect(screen.getAllByText(/Domeniu Public/i).length).toBeGreaterThanOrEqual(1);
+    expect(
+      screen.getByText(/designul, codul și stilizarea acestui site.*inteligenței artificiale/i)
+    ).toBeInTheDocument();
   });
 
   it('opens the PS Vita AI assistant drawer and closes it with Escape restoring focus', async () => {
