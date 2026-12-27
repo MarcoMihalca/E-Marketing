@@ -5,6 +5,7 @@ import { HardwareShowcase } from './components/HardwareShowcase';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { RetailPartners } from './components/RetailPartners';
+import { SurveyInsights } from './components/SurveyInsights';
 import { VitaAssistant } from './components/VitaAssistant';
 
 export default function App() {
@@ -16,6 +17,7 @@ export default function App() {
         <HardwareShowcase />
         <GameLibrary />
         <RetailPartners />
+        <SurveyInsights />
         <CommunityBand />
       </main>
       <Footer />

@@ -6,6 +6,7 @@ const NAV_LINKS = [
   { href: '#hardware', label: 'Hardware' },
   { href: '#jocuri', label: 'Jocuri' },
   { href: '#parteneri', label: 'Parteneri' },
+  { href: '#sondaj', label: 'Sondaj' },
   { href: '#comunitate', label: 'Comunitate' },
 ];
 
@@ -49,7 +50,7 @@ export function Header() {
           />
         </a>
 
-        <nav aria-label="Navigare principală" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Navigare principală" className="hidden items-center gap-5 md:flex lg:gap-8">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}

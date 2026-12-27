@@ -140,4 +140,39 @@ describe('PS Vita Editorial Showcase', () => {
     ).not.toBeInTheDocument();
     expect(launcher).toHaveFocus();
   });
+
+  it('renders the Google Form survey section with blank placeholders and keyboard-accessible tabs', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: /Ce își doresc și ce spun gamerii/i,
+      })
+    ).toBeInTheDocument();
+
+    const formLinks = screen.getAllByRole('link', {
+      name: /Completează formularul|Trimite sugestia ta/i,
+    });
+    expect(formLinks.length).toBeGreaterThanOrEqual(2);
+    for (const link of formLinks) {
+      expect(link).toHaveAttribute('href', 'https://forms.gle/TssjxZkKL66UV55t7');
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+
+    expect(
+      screen.getByText(/Niciun răspuns publicat încă/i)
+    ).toBeInTheDocument();
+
+    const firstSurveyTab = screen.getByRole('tab', { name: /Ce contează/i });
+    firstSurveyTab.focus();
+    await user.keyboard('{ArrowRight}');
+
+    const secondSurveyTab = screen.getByRole('tab', { name: /Bariere & buget/i });
+    expect(secondSurveyTab).toHaveAttribute('aria-selected', 'true');
+    expect(secondSurveyTab).toHaveFocus();
+    expect(screen.getByText(/600–799 lei/i)).toBeInTheDocument();
+  });
 });
