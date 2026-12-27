@@ -72,8 +72,8 @@ export function SurveyInsights() {
         </div>
 
         <dl className="mt-10 grid grid-cols-1 divide-y divide-[#232A38] border-y border-[#232A38] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-5 lg:divide-x">
-          <div className="py-5 sm:pr-6">
-            <dt className="text-xs font-medium text-[#95A0B8]">Respondenți</dt>
+          <div className="flex flex-col py-5 sm:pr-6">
+            <dt className="text-xs font-medium text-[#95A0B8] lg:min-h-[2rem]">Respondenți</dt>
             <dd
               className={`spec-mono mt-2 text-2xl font-semibold ${
                 SURVEY_META.totalRespondents !== null
@@ -83,7 +83,7 @@ export function SurveyInsights() {
             >
               {SURVEY_META.totalRespondents ?? '—'}
             </dd>
-            <p className="mt-1 text-xs text-[#95A0B8]">
+            <p className="mt-1.5 text-xs text-[#95A0B8]">
               {SURVEY_META.lastUpdated
                 ? `Actualizat: ${SURVEY_META.lastUpdated}`
                 : 'În așteptarea datelor'}
@@ -91,8 +91,8 @@ export function SurveyInsights() {
           </div>
 
           {SURVEY_METRICS.map((metric) => (
-            <div key={metric.id} className="py-5 sm:pr-6 lg:px-6">
-              <dt className="text-xs font-medium text-[#95A0B8]">
+            <div key={metric.id} className="flex flex-col py-5 sm:pr-6 lg:px-6">
+              <dt className="text-xs font-medium text-[#95A0B8] lg:min-h-[2rem]">
                 <span className="spec-mono text-[#DCE6FF]">
                   {metric.questionRef}
                 </span>{' '}
@@ -105,7 +105,7 @@ export function SurveyInsights() {
               >
                 {metric.value ?? '—'}
               </dd>
-              <p className="mt-1 text-xs text-[#95A0B8]">{metric.hint}</p>
+              <p className="mt-1.5 text-xs text-[#95A0B8]">{metric.hint}</p>
             </div>
           ))}
         </dl>
@@ -168,17 +168,17 @@ export function SurveyInsights() {
                     isLastOdd ? 'lg:col-span-2' : ''
                   }`}
                 >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <div className={isLastOdd ? '' : 'lg:min-h-[4.25rem]'}>
                     <h3 className="text-base font-semibold leading-snug text-white">
                       <span className="spec-mono mr-2 text-sm text-[#DCE6FF]">
                         {question.code}
                       </span>
                       {question.prompt}
                     </h3>
+                    <p className="mt-1.5 text-xs text-[#95A0B8]">
+                      {question.typeLabel}
+                    </p>
                   </div>
-                  <p className="mt-1.5 text-xs text-[#95A0B8]">
-                    {question.typeLabel}
-                  </p>
 
                   <ul
                     className={`mt-5 divide-y divide-[#1A202E] ${
