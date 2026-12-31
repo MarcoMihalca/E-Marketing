@@ -52,10 +52,9 @@ export function SurveyInsights() {
               Ce își doresc și ce spun gamerii
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-[#B8C1D4]">
-              Structura de mai jos reflectă întrebările din studiul nostru
-              academic de piață anonim ({SURVEY_META.totalQuestions} întrebări,
-              ~{SURVEY_META.estimatedDuration}). Răspunsurile și sugestiile sunt
-              adăugate exclusiv după colectarea datelor reale.
+              {SURVEY_META.totalRespondents !== null
+                ? `Rezultatele centralizate din ${SURVEY_META.totalRespondents} răspunsuri reale colectate anonim prin Google Forms (${SURVEY_META.totalQuestions} întrebări, ~${SURVEY_META.estimatedDuration}).`
+                : `Structura de mai jos reflectă întrebările din studiul nostru academic de piață anonim (${SURVEY_META.totalQuestions} întrebări, ~${SURVEY_META.estimatedDuration}). Răspunsurile și sugestiile sunt adăugate exclusiv după colectarea datelor reale.`}
             </p>
           </div>
 

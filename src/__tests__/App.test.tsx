@@ -141,7 +141,7 @@ describe('PS Vita Editorial Showcase', () => {
     expect(launcher).toHaveFocus();
   });
 
-  it('renders the Google Form survey section with blank placeholders and keyboard-accessible tabs', async () => {
+  it('renders the Google Form survey section with real responses and keyboard-accessible tabs', async () => {
     const user = userEvent.setup();
     render(<App />);
 
@@ -153,18 +153,19 @@ describe('PS Vita Editorial Showcase', () => {
     ).toBeInTheDocument();
 
     const formLinks = screen.getAllByRole('link', {
-      name: /Completează formularul|Trimite sugestia ta/i,
+      name: /Completează formularul/i,
     });
-    expect(formLinks.length).toBeGreaterThanOrEqual(2);
+    expect(formLinks.length).toBeGreaterThanOrEqual(1);
     for (const link of formLinks) {
       expect(link).toHaveAttribute('href', 'https://forms.gle/TssjxZkKL66UV55t7');
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     }
 
-    expect(
-      screen.getByText(/Niciun răspuns publicat încă/i)
-    ).toBeInTheDocument();
+    expect(screen.getByText('17')).toBeInTheDocument();
+    expect(screen.getByText('71%')).toBeInTheDocument();
+    expect(screen.getByText('3.41 / 5')).toBeInTheDocument();
+    expect(screen.getByText(/port-uri accesibile/i)).toBeInTheDocument();
 
     const firstSurveyTab = screen.getByRole('tab', { name: /Ce contează/i });
     firstSurveyTab.focus();
@@ -174,5 +175,6 @@ describe('PS Vita Editorial Showcase', () => {
     expect(secondSurveyTab).toHaveAttribute('aria-selected', 'true');
     expect(secondSurveyTab).toHaveFocus();
     expect(screen.getByText(/600–799 lei/i)).toBeInTheDocument();
+    expect(screen.getAllByText('24% (4)').length).toBeGreaterThanOrEqual(1);
   });
 });
